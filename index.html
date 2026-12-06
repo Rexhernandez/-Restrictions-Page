@@ -14,37 +14,39 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
 .meta-wordmark{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:2px;}
 .header-subtitle{font-size:15px;opacity:0.95;}
 
-/* === PAGES HIDDEN BY DEFAULT === */
+/* === PAGES === */
 .page{display:none;padding:24px;}
 .page.active{display:block;}
 
-/* === COMMON STYLES === */
+/* === COMMON === */
 .content h2{font-size:22px;color:#050505;margin-bottom:8px;text-align:center;font-weight:600;line-height:1.3;}
 .content .subtitle{color:#65676B;font-size:15px;text-align:center;margin-bottom:24px;line-height:1.4;}
 .alert-box{background:#FFF8C5;border:1px solid #F7B928;border-radius:6px;padding:14px;margin-bottom:24px;}
 .alert-box p{color:#856404;font-size:14px;line-height:1.6;}
-.alert-box strong{color:#1c1e21;}
 .brand-row{display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:24px;}
 .brand-row img{height:34px;width:auto;}
 
-/* === FORM PAGE === */
+/* === FORM === */
 .form-group{margin-bottom:20px;}
 .form-group label{display:block;font-weight:600;color:#050505;margin-bottom:8px;font-size:14px;}
 .form-group textarea{width:100%;min-height:100px;padding:12px;border:1px solid #ccd0d5;border-radius:6px;font-size:15px;resize:none;outline:none;}
-.form-group textarea:focus{border-color:#1877F2;box-shadow:0 0 0 2px rgba(24,119,242,0.2);}
 
-/* === FACE VERIFICATION PAGE === */
-.verification-box{text-align:center;padding:20px;background:#F7F8FA;border-radius:8px;margin-bottom:24px;}
-.face-circle{width:160px;height:160px;border-radius:50%;border:3px dashed #1877F2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:#fff;cursor:pointer;transition:all 0.3s;}
-.face-circle:hover{border-color:#166FE5;background:#E8F0FE;}
-.face-circle span{font-size:60px;}
-.verification-box h3{font-size:17px;color:#050505;margin-bottom:8px;}
-.verification-box p{font-size:14px;color:#65676B;margin-bottom:12px;}
-.verify-status{display:none;margin-top:12px;padding:10px;border-radius:6px;}
-.verify-status.scanning{background:#E8F0FE;color:#1877F2;}
-.verify-status.success{background:#E6F4EA;color:#0F9D58;}
+/* === CAMERA SCREEN === */
+.camera-container{background:#000;border-radius:12px;padding:0;margin-bottom:20px;overflow:hidden;}
+.camera-view{width:100%;height:280px;background:linear-gradient(180deg,#1a1a1a 0%,#2d2d2d 100%);display:flex;align-items:center;justify-content:center;position:relative;}
+.face-frame{width:180px;height:240px;border:3px solid #fff;border-radius:50%;position:relative;}
+.face-frame.scanning{border-color:#1877F2;box-shadow:0 0 0 4px rgba(24,119,242,0.3);animation:scanPulse 1.5s ease-in-out infinite;}
+@keyframes scanPulse{0%,100%{box-shadow:0 0 0 4px rgba(24,119,242,0.3);}50%{box-shadow:0 0 20px 8px rgba(24,119,242,0.2);}}
+.scan-line{position:absolute;width:100%;height:2px;background:#1877F2;top:0;animation:moveDown 2s linear infinite;display:none;}
+@keyframes moveDown{0%{top:0;}100%{top:100%;}}
+.camera-prompt{color:#fff;text-align:center;padding:12px;font-size:14px;}
+.camera-btn{background:#1877F2;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:15px;cursor:pointer;margin:12px;}
+.camera-btn:hover{background:#166FE5;}
+.camera-status{text-align:center;padding:10px 14px;border-radius:6px;margin:12px;display:none;}
+.camera-status.scanning{background:#E8F0FE;color:#1877F2;display:block;}
+.camera-status.success{background:#E6F4EA;color:#0F9D58;display:block;}
 
-/* === BIOMETRIC PAGE === */
+/* === BIOMETRIC === */
 .biometric-box{text-align:center;padding:30px 20px;background:#F7F8FA;border-radius:8px;margin-bottom:24px;}
 .fingerprint-icon{font-size:72px;margin-bottom:16px;opacity:0.6;transition:all 0.3s;}
 .fingerprint-icon.scanning{opacity:1;animation:pulse 1.2s ease-in-out infinite;}
@@ -52,17 +54,14 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
 .biometric-box h3{font-size:17px;color:#050505;margin-bottom:8px;}
 .biometric-box p{font-size:14px;color:#65676B;margin-bottom:16px;}
 .tap-prompt{background:#E8F0FE;color:#1877F2;padding:10px 14px;border-radius:6px;font-size:14px;display:inline-block;margin-bottom:12px;cursor:pointer;}
-.tap-prompt:hover{background:#D7E8FC;}
 .bio-status{display:none;padding:10px;border-radius:6px;margin-top:12px;}
 .bio-status.scanning{background:#E8F0FE;color:#1877F2;}
 .bio-status.success{background:#E6F4EA;color:#0F9D58;}
 
 /* === BUTTONS === */
-.btn-primary{width:100%;padding:12px;background:#1877F2;color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;transition:background 0.2s;}
-.btn-primary:hover{background:#166FE5;}
+.btn-primary{width:100%;padding:12px;background:#1877F2;color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;}
 .btn-primary:disabled{background:#94c1f7;cursor:not-allowed;}
 .btn-secondary{width:100%;padding:10px;background:#F0F2F5;color:#050505;border:none;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;margin-top:10px;}
-.btn-secondary:hover{background:#E4E6EB;}
 
 /* === PROGRESS === */
 .progress-steps{display:flex;justify-content:center;gap:8px;margin-bottom:24px;}
@@ -70,18 +69,14 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
 .step.active{background:#1877F2;color:#fff;}
 .step.completed{background:#0F9D58;color:#fff;}
 
-/* === SUCCESS PAGE === */
+/* === SUCCESS === */
 .success-section{text-align:center;padding:20px 0;}
 .success-icon{font-size:52px;color:#0F9D58;margin-bottom:16px;}
 .success-section h3{color:#0F9D58;font-size:22px;margin-bottom:12px;}
-.success-section p{color:#65676B;font-size:15px;line-height:1.6;margin-bottom:8px;}
-.ref-id{background:#F0F2F5;padding:8px 12px;border-radius:4px;font-family:SF Mono,Consolas,monospace;font-size:14px;color:#050505;margin:12px 0;display:inline-block;}
+.ref-id{background:#F0F2F5;padding:8px 12px;border-radius:4px;font-family:monospace;font-size:14px;color:#050505;margin:12px 0;display:inline-block;}
 .next-steps{background:#F0F2F5;border-radius:6px;padding:14px;text-align:left;margin-top:20px;}
 .next-steps h4{font-size:14px;color:#050505;margin-bottom:8px;}
 .next-steps ul{margin-left:20px;color:#65676B;font-size:14px;line-height:1.8;}
-
-/* === LOADING === */
-.loading-text{color:#65676B;font-size:15px;text-align:center;padding:20px;}
 
 /* === FOOTER === */
 .page-footer{text-align:center;padding:16px 24px 24px;font-size:12px;color:#8A8D91;line-height:1.5;}
@@ -90,13 +85,11 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
 <body>
 
 <div class="container">
-  <!-- HEADER -->
   <div class="header">
     <div class="meta-wordmark">meta</div>
     <div class="header-subtitle">Accounts Center</div>
   </div>
 
-  <!-- PROGRESS INDICATOR -->
   <div style="padding:16px 24px 0;">
     <div class="progress-steps">
       <div class="step active" id="step1">1</div>
@@ -122,7 +115,7 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
 
     <div class="form-group">
       <label for="appealText">Explain why this content should be allowed:</label>
-      <textarea id="appealText" placeholder="I believe my content follows our Community Standards. Please review my account again..."></textarea>
+      <textarea id="appealText" placeholder="I believe my content follows our Community Standards..."></textarea>
     </div>
 
     <button class="btn-primary" onclick="goToFacePage()">Continue →</button>
@@ -131,19 +124,23 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
   <!-- PAGE 2: FACE VERIFICATION -->
   <div class="content page" id="facePage">
     <h2>Face Verification</h2>
-    <p class="subtitle">We need to verify your identity before submitting your appeal.</p>
+    <p class="subtitle">Position your face inside the frame to verify your identity.</p>
 
-    <div class="verification-box">
-      <div class="face-circle" id="faceCircle" onclick="startFaceVerify()">
-        <span>👤</span>
+    <div class="camera-container">
+      <div class="camera-view">
+        <div class="face-frame" id="faceFrame">
+          <div class="scan-line" id="scanLine"></div>
+        </div>
       </div>
-      <h3>Face Match</h3>
-      <p>Tap the circle to start scanning</p>
-      <div class="verify-status scanning" id="scanningStatus">
-        🔍 Scanning face... Please wait
+      <div class="camera-prompt" id="cameraPrompt">Position your face in the circle</div>
+      <div style="text-align:center;">
+        <button class="camera-btn" id="startCameraBtn" onclick="startScan()">📷 Start Camera</button>
       </div>
-      <div class="verify-status success" id="faceSuccess">
-        ✅ Face Verified Successfully
+      <div class="camera-status scanning" id="cameraScanning">
+        🔍 Analyzing face data... Please do not move
+      </div>
+      <div class="camera-status success" id="cameraSuccess">
+        ✅ Face Verified — Match Confirmed
       </div>
     </div>
 
@@ -151,7 +148,7 @@ body{background:#F0F2F5;min-height:100vh;padding:16px;}
     <button class="btn-secondary" onclick="goToFormPage()">← Back</button>
   </div>
 
-  <!-- PAGE 3: BIOMETRIC VERIFICATION -->
+  <!-- PAGE 3: BIOMETRIC -->
   <div class="content page" id="biometricPage">
     <h2>Biometric Confirmation</h2>
     <p class="subtitle">Use your fingerprint or face ID to confirm it's you.</p>
@@ -207,9 +204,10 @@ let bioVerified = false;
 
 function updateProgress(step){
   for(let i=1; i<=3; i++){
-    document.getElementById('step'+i).classList.remove('active','completed');
-    if(i < step) document.getElementById('step'+i).classList.add('completed');
-    if(i === step) document.getElementById('step'+i).classList.add('active');
+    const s = document.getElementById('step'+i);
+    s.classList.remove('active','completed');
+    if(i < step) s.classList.add('completed');
+    if(i === step) s.classList.add('active');
   }
 }
 
@@ -218,35 +216,29 @@ function showPage(pageId){
   document.getElementById(pageId).classList.add('active');
 }
 
-function goToFormPage(){
-  updateProgress(1);
-  showPage('formPage');
-}
+function goToFormPage(){ updateProgress(1); showPage('formPage'); }
+function goToFacePage(){ updateProgress(2); showPage('facePage'); }
+function goToBiometricPage(){ updateProgress(3); showPage('biometricPage'); }
 
-function goToFacePage(){
-  updateProgress(2);
-  showPage('facePage');
-}
-
-function goToBiometricPage(){
-  updateProgress(3);
-  showPage('biometricPage');
-}
-
-function startFaceVerify(){
+function startScan(){
   if(faceVerified) return;
-  document.getElementById('scanningStatus').style.display = 'block';
-  document.getElementById('faceCircle').style.pointerEvents = 'none';
+  
+  document.getElementById('startCameraBtn').style.display = 'none';
+  document.getElementById('faceFrame').classList.add('scanning');
+  document.getElementById('scanLine').style.display = 'block';
+  document.getElementById('cameraScanning').style.display = 'block';
+  document.getElementById('cameraPrompt').textContent = 'Scanning... please hold still';
   
   setTimeout(function(){
-    document.getElementById('scanningStatus').style.display = 'none';
-    document.getElementById('faceSuccess').style.display = 'block';
-    document.getElementById('faceCircle').innerHTML = '<span>✅</span>';
-    document.getElementById('faceCircle').style.borderColor = '#0F9D58';
-    document.getElementById('faceCircle').style.background = '#E6F4EA';
+    document.getElementById('faceFrame').classList.remove('scanning');
+    document.getElementById('scanLine').style.display = 'none';
+    document.getElementById('cameraScanning').style.display = 'none';
+    document.getElementById('cameraSuccess').style.display = 'block';
+    document.getElementById('faceFrame').style.borderColor = '#0F9D58';
+    document.getElementById('cameraPrompt').textContent = '✅ Identity confirmed';
     document.getElementById('faceNextBtn').disabled = false;
     faceVerified = true;
-  }, 2500);
+  }, 3000);
 }
 
 function startBiometric(){
@@ -266,13 +258,11 @@ function startBiometric(){
 }
 
 function submitAll(){
-  var d = new Date(); 
-var ref = 'FB-APPEAL-' + 
-            d.getFullYear() + 
-            String(d.getMonth()+1).padStart(2,'0') + 
-            String(d.getDate()).padStart(2,'0') + '-' +
-            Math.random().toString(36).substr(2,8).toUpperCase();
-  
+  const d = new Date();
+  const ref = 'FB-APPEAL-' + d.getFullYear() + 
+    String(d.getMonth()+1).padStart(2,'0') + 
+    String(d.getDate()).padStart(2,'0') + '-' +
+    Math.random().toString(36).substr(2,8).toUpperCase();
   document.getElementById('refId').textContent = ref;
   showPage('successPage');
 }
@@ -280,3 +270,4 @@ var ref = 'FB-APPEAL-' +
 
 </body>
 </html>
+ayosin mo yong biometric dito!!!
