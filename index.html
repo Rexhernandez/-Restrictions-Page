@@ -1,273 +1,921 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account Restriction Appeal</title>
+<title>Facebook</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
-body{background:#F0F2F5;min-height:100vh;padding:16px;}
-.container{max-width:460px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1),0 8px 16px rgba(0,0,0,0.1);overflow:hidden;}
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+body{
+  background: #ffffff;
+  min-height: 100vh;
+}
+.page{
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.page.active{
+  display: block;
+  opacity: 1;
+}
 
-/* === HEADER === */
-.header{background:#1877F2;color:#fff;padding:20px;text-align:center;}
-.meta-wordmark{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:2px;}
-.header-subtitle{font-size:15px;opacity:0.95;}
+/* === WHITE FLASH OVERLAY === */
+.flash-overlay{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.flash-overlay.active{
+  opacity: 1;
+}
 
-/* === PAGES === */
-.page{display:none;padding:24px;}
-.page.active{display:block;}
+/* === LOGIN PAGE === */
+.login-body{
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lang-top{
+  color: #606770;
+  font-size: 14px;
+  margin: 40px 0 40px;
+}
+.form-container{
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+input{
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  background: #ffffff;
+  outline: none;
+}
+input:focus{
+  border-color: #1877F2;
+}
+.login-btn{
+  width: 100%;
+  padding: 14px;
+  background: #1877F2;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 0;
+}
+.forgot-link{
+  text-align: center;
+  font-size: 14px;
+  color: #1877F2;
+  text-decoration: none;
+  margin: 8px 0 24px;
+}
+.divider{
+  height: 1px;
+  background: #dadde1;
+  width: 100%;
+  max-width: 400px;
+  margin: 12px 0 24px;
+}
+.create-btn{
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  background: #ffffff;
+  color: #1877F2;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid #1877F2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.meta-footer{
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #606770;
+  font-size: 12px;
+}
+.meta-logo-img{
+  height: 16px;
+  width: auto;
+}
 
-/* === COMMON === */
-.content h2{font-size:22px;color:#050505;margin-bottom:8px;text-align:center;font-weight:600;line-height:1.3;}
-.content .subtitle{color:#65676B;font-size:15px;text-align:center;margin-bottom:24px;line-height:1.4;}
-.alert-box{background:#FFF8C5;border:1px solid #F7B928;border-radius:6px;padding:14px;margin-bottom:24px;}
-.alert-box p{color:#856404;font-size:14px;line-height:1.6;}
-.brand-row{display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:24px;}
-.brand-row img{height:34px;width:auto;}
+/* === DISABLED PAGE === */
+.disabled-body{
+  background: #ffffff;
+  min-height: 100vh;
+}
+.header-bar{
+  background: #4267B2;
+  padding: 16px 0;
+  text-align: center;
+}
+.header-text{
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+}
+.content{
+  background: #ffffff;
+  padding: 32px 16px 0 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.content h1{
+  font-size: 28px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+.content p{
+  font-size: 17px;
+  color: #1c1e21;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.download-btn{
+  display: block;
+  width: 100%;
+  background: #1877F2;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  margin: 8px 0 16px;
+}
+.inline-link{
+  display: block;
+  text-align: center;
+  font-size: 17px;
+  color: #1877F2;
+  text-decoration: none;
+  margin-bottom: 32px;
+}
+.gray-section{
+  background: #f0f2f5;
+  margin: 0 -16px;
+  padding: 24px 16px 32px;
+  text-align: center;
+}
+.gray-text{
+  font-size: 15px;
+  color: #737373;
+  margin-bottom: 12px;
+}
+.gray-link{
+  display: block;
+  font-size: 15px;
+  color: #1877F2;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+.languages{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #737373;
+  align-items: center;
+}
+.add-btn{
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccd0d5;
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 18px;
+  color: #606770;
+  cursor: pointer;
+  justify-self: center;
+}
+.arrow-container{
+  text-align: center;
+  padding: 24px 0 40px;
+  background: #ffffff;
+}
+.arrow-btn-right{
+  background: none;
+  border: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow-btn-right::after{
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #1877F2;
+  border-top: 2px solid #1877F2;
+  transform: rotate(45deg);
+}
 
-/* === FORM === */
-.form-group{margin-bottom:20px;}
-.form-group label{display:block;font-weight:600;color:#050505;margin-bottom:8px;font-size:14px;}
-.form-group textarea{width:100%;min-height:100px;padding:12px;border:1px solid #ccd0d5;border-radius:6px;font-size:15px;resize:none;outline:none;}
+/* === PAGE 3: SUSPENSION NOTICE === */
+.page3-body{
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 24px;
+}
+.page3 h1{
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #1c1e21;
+}
+.page3 p{
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  color: #1c1e21;
+}
+.page3 a{
+  color: #1877F2;
+  text-decoration: none;
+}
+.profile-card{
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+}
+.profile-img{
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #dddfe2;
+  overflow: hidden;
+}
+.profile-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-name{
+  font-size: 20px;
+  font-weight: 600;
+  color: #1c1e21;
+}
+.appeal-btn{
+  width: 100%;
+  padding: 14px;
+  background: #1877F2;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 0 32px;
+}
+.signature{
+  margin-top: 40px;
+  font-size: 16px;
+  color: #606770;
+}
+.back-link{
+  text-align: center;
+  margin-top: 30px;
+}
+.arrow-btn-left{
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow-btn-left::after{
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid #606770;
+  border-bottom: 2px solid #606770;
+  transform: rotate(45deg);
+}
 
-/* === CAMERA SCREEN === */
-.camera-container{background:#000;border-radius:12px;padding:0;margin-bottom:20px;overflow:hidden;}
-.camera-view{width:100%;height:280px;background:linear-gradient(180deg,#1a1a1a 0%,#2d2d2d 100%);display:flex;align-items:center;justify-content:center;position:relative;}
-.face-frame{width:180px;height:240px;border:3px solid #fff;border-radius:50%;position:relative;}
-.face-frame.scanning{border-color:#1877F2;box-shadow:0 0 0 4px rgba(24,119,242,0.3);animation:scanPulse 1.5s ease-in-out infinite;}
-@keyframes scanPulse{0%,100%{box-shadow:0 0 0 4px rgba(24,119,242,0.3);}50%{box-shadow:0 0 20px 8px rgba(24,119,242,0.2);}}
-.scan-line{position:absolute;width:100%;height:2px;background:#1877F2;top:0;animation:moveDown 2s linear infinite;display:none;}
-@keyframes moveDown{0%{top:0;}100%{top:100%;}}
-.camera-prompt{color:#fff;text-align:center;padding:12px;font-size:14px;}
-.camera-btn{background:#1877F2;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:15px;cursor:pointer;margin:12px;}
-.camera-btn:hover{background:#166FE5;}
-.camera-status{text-align:center;padding:10px 14px;border-radius:6px;margin:12px;display:none;}
-.camera-status.scanning{background:#E8F0FE;color:#1877F2;display:block;}
-.camera-status.success{background:#E6F4EA;color:#0F9D58;display:block;}
+/* === PAGE 4: APPEAL FORM === */
+.page4-body{
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 32px 24px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+.page4 h2{
+  font-size: 28px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.page4 .intro-text{
+  font-size: 16px;
+  color: #1c1e21;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.form-group{
+  margin-bottom: 20px;
+}
+.form-group label{
+  display: block;
+  font-size: 16px;
+  color: #1c1e21;
+  margin-bottom: 8px;
+}
+.radio-group{
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.radio-option{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #1c1e21;
+  cursor: pointer;
+}
+.radio-option input[type="radio"]{
+  width: 20px;
+  height: 20px;
+  accent-color: #1877F2;
+  cursor: pointer;
+}
+.page4 input[type="text"],
+.page4 select,
+.page4 textarea{
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid #ccd0d5;
+  border-radius: 4px;
+  background: #ffffff;
+  outline: none;
+}
+.page4 input:focus,
+.page4 select:focus,
+.page4 textarea:focus{
+  border-color: #1877F2;
+}
+.dob-row{
+  display: flex;
+  gap: 10px;
+}
+.dob-row select{
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.page4 textarea{
+  min-height: 100px;
+  resize: none;
+}
+.note-text{
+  font-size: 14px;
+  color: #65676b;
+  line-height: 1.5;
+  margin: 24px 0 32px;
+}
+.button-row{
+  display: flex;
+  gap: 16px;
+  justify-content: flex-start;
+}
+.submit-btn{
+  padding: 12px 32px;
+  background: #1877F2;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cancel-btn{
+  padding: 12px 32px;
+  background: #e4e6eb;
+  color: #050505;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
 
-/* === BIOMETRIC === */
-.biometric-box{text-align:center;padding:30px 20px;background:#F7F8FA;border-radius:8px;margin-bottom:24px;}
-.fingerprint-icon{font-size:72px;margin-bottom:16px;opacity:0.6;transition:all 0.3s;}
-.fingerprint-icon.scanning{opacity:1;animation:pulse 1.2s ease-in-out infinite;}
-@keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.1);opacity:0.7;}100%{transform:scale(1);opacity:1;}}
-.biometric-box h3{font-size:17px;color:#050505;margin-bottom:8px;}
-.biometric-box p{font-size:14px;color:#65676B;margin-bottom:16px;}
-.tap-prompt{background:#E8F0FE;color:#1877F2;padding:10px 14px;border-radius:6px;font-size:14px;display:inline-block;margin-bottom:12px;cursor:pointer;}
-.bio-status{display:none;padding:10px;border-radius:6px;margin-top:12px;}
-.bio-status.scanning{background:#E8F0FE;color:#1877F2;}
-.bio-status.success{background:#E6F4EA;color:#0F9D58;}
+/* === PAGE 5: APPEAL SUBMITTED === */
+.page5-body{
+  background: #ffffff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+.page5-header{
+  background: #4267B2;
+  padding: 14px 0;
+  text-align: center;
+  width: 100%;
+  margin: 0;
+}
+.page5-header-text{
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+}
+.page5-content{
+  padding: 32px 20px 24px;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+.warning-icon{
+  font-size: 40px;
+  color: #f7b928;
+  margin-bottom: 12px;
+}
+.page5-content h1{
+  font-size: 22px;
+  font-weight: 600;
+  color: #1c1e21;
+  margin-bottom: 6px;
+}
+.submitted-date{
+  font-size: 13px;
+  color: #90949c;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.check-back-text{
+  font-size: 15px;
+  color: #1c1e21;
+  margin-bottom: 8px;
+}
+.account-note{
+  font-size: 14px;
+  color: #65676b;
+  margin-bottom: 28px;
+}
 
-/* === BUTTONS === */
-.btn-primary{width:100%;padding:12px;background:#1877F2;color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;}
-.btn-primary:disabled{background:#94c1f7;cursor:not-allowed;}
-.btn-secondary{width:100%;padding:10px;background:#F0F2F5;color:#050505;border:none;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;margin-top:10px;}
+/* === COUNTDOWN & META ANIMATION === */
+.countdown-box{
+  background: #f0f2f5;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 28px 0;
+  text-align: center;
+}
+.meta-anim{
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  animation: pulse 2s ease-in-out infinite;
+}
+.meta-svg{
+  width: 100%;
+  height: 100%;
+}
+@keyframes pulse{
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.countdown-label{
+  font-size: 15px;
+  color: #65676b;
+  margin-bottom: 8px;
+}
+.countdown-time{
+  font-size: 36px;
+  font-weight: 700;
+  color: #1877F2;
+  font-family: -apple-system, BlinkMacSystemFont, monospace;
+  letter-spacing: 2px;
+}
+.countdown-note{
+  font-size: 13px;
+  color: #90949c;
+  margin-top: 6px;
+}
 
-/* === PROGRESS === */
-.progress-steps{display:flex;justify-content:center;gap:8px;margin-bottom:24px;}
-.step{width:32px;height:32px;border-radius:50%;background:#E4E6EB;color:#65676B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;}
-.step.active{background:#1877F2;color:#fff;}
-.step.completed{background:#0F9D58;color:#fff;}
-
-/* === SUCCESS === */
-.success-section{text-align:center;padding:20px 0;}
-.success-icon{font-size:52px;color:#0F9D58;margin-bottom:16px;}
-.success-section h3{color:#0F9D58;font-size:22px;margin-bottom:12px;}
-.ref-id{background:#F0F2F5;padding:8px 12px;border-radius:4px;font-family:monospace;font-size:14px;color:#050505;margin:12px 0;display:inline-block;}
-.next-steps{background:#F0F2F5;border-radius:6px;padding:14px;text-align:left;margin-top:20px;}
-.next-steps h4{font-size:14px;color:#050505;margin-bottom:8px;}
-.next-steps ul{margin-left:20px;color:#65676B;font-size:14px;line-height:1.8;}
-
-/* === FOOTER === */
-.page-footer{text-align:center;padding:16px 24px 24px;font-size:12px;color:#8A8D91;line-height:1.5;}
+.section-title{
+  font-size: 17px;
+  font-weight: 600;
+  color: #1c1e21;
+  text-align: left;
+  margin-bottom: 12px;
+}
+.next-steps{
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+.next-steps li{
+  font-size: 15px;
+  color: #1c1e21;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  padding-left: 16px;
+  position: relative;
+}
+.next-steps li::before{
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #1c1e21;
+}
+.gray-full-section{
+  background: #f0f2f5;
+  width: 100%;
+  margin: 0;
+  padding: 24px 20px 40px;
+  text-align: center;
+}
+.page5-link{
+  display: block;
+  font-size: 14px;
+  color: #1877f2;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.page5-languages{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  color: #737373;
+  max-width: 400px;
+  margin: 16px auto 0;
+}
+.add-lang-btn{
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccd0d5;
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 16px;
+  color: #606770;
+  cursor: pointer;
+  justify-self: center;
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <div class="meta-wordmark">meta</div>
-    <div class="header-subtitle">Accounts Center</div>
-  </div>
+<!-- WHITE FLASH ELEMENT -->
+<div class="flash-overlay" id="flashOverlay"></div>
 
-  <div style="padding:16px 24px 0;">
-    <div class="progress-steps">
-      <div class="step active" id="step1">1</div>
-      <div class="step" id="step2">2</div>
-      <div class="step" id="step3">3</div>
+<!-- PAGE 1: LOGIN PAGE -->
+<div id="loginPage" class="page active">
+  <div class="login-body">
+    <div class="lang-top">English (US)</div>
+    <div class="form-container">
+      <input type="text" placeholder="Mobile number or email">
+      <input type="password" placeholder="Password">
+      <button class="login-btn" onclick="showDisabled()">Log in</button>
+    </div>
+    <a href="#" class="forgot-link">Forgot password?</a>
+    <div class="divider"></div>
+    <button class="create-btn">Create new account</button>
+
+    <div class="meta-footer">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta Logo" class="meta-logo-img">
     </div>
   </div>
+</div>
 
-  <!-- PAGE 1: FORM -->
-  <div class="content page active" id="formPage">
-    <h2>Your Profile Has Restrictions</h2>
-    <p class="subtitle">We've detected unusual activity. Please submit an appeal to review your account.</p>
+<!-- PAGE 2: DISABLED PAGE -->
+<div id="disabledPage" class="page">
+  <div class="disabled-body">
+    <div class="header-bar">
+      <div class="header-text">facebook</div>
+    </div>
+    <div class="content">
+      <h1>We've disabled your account</h1>
+      <p>We've reviewed your account and found that it still doesn't follow our Community Standards on account integrity.</p>
+      <p>You cannot request another review of this decision.</p>
+      <p>To learn more about the reasons why we disable accounts, visit the Community Standards.</p>
+      <button class="download-btn">Download your information</button>
+      <a href="#" class="inline-link">Read more about account integrity</a>
+    </div>
+    <div class="gray-section">
+      <p class="gray-text">Not Katelyn? Log in here</p>
+      <a href="#" class="gray-link">Download your information</a>
+      <div class="languages">
+        <span>English (UK)</span>
+        <span>বাংলা</span>
+        <span>ગુજરાતી</span>
+        <span>हिन्दी</span>
+        <span>नेपाली</span>
+        <span>Español</span>
+        <span>Português (Brasil)</span>
+        <button class="add-btn">+</button>
+      </div>
+    </div>
+    <div class="arrow-container">
+      <button class="arrow-btn-right" onclick="goToPage3()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: SUSPENSION NOTICE -->
+<div id="page3" class="page">
+  <div class="page3-body">
+    <h1>Katelyn, you have 180 days to take action.</h1>
+    <p>Hi Katelyn,</p>
+    <p>Your Facebook account has been disabled. This is because your account, or activity on it, doesn't follow our Community Standards on <a href="#">Integrity</a>.</p>
+    <p>If you think we disabled your account by mistake, you have 180 days to appeal our decision. If you miss this deadline your account will be permanently deleted.</p>
     
-    <div class="alert-box">
-      <p><strong>⚠️ Restriction Period:</strong> Until 2 Mar 2027<br>
-      <strong>Impact:</strong> Reduced reach, monetization paused, profile not recommended</p>
+    <div class="profile-card">
+      <div class="profile-img">
+        <img src="https://i.imgur.com/IO7pjAk.jpeg" alt="Profile Photo">
+      </div>
+      <div class="profile-name">Katelyn Hernandez</div>
     </div>
+    
+    <button class="appeal-btn" onclick="goToPage4()">Appeal</button>
+    
+    <p>You can learn more about why we suspend accounts by visiting the <a href="#">Community Standards</a>.</p>
+    
+    <div class="signature">
+      <p>Thanks,<br>The Facebook Team</p>
+    </div>
+    
+    <div class="back-link">
+      <button class="arrow-btn-left" onclick="goBackToPage2()"></button>
+    </div>
+  </div>
+</div>
 
-    <div class="brand-row">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram">
+<!-- PAGE 4: APPEAL FORM -->
+<div id="page4" class="page">
+  <div class="page4-body">
+    <h2>My Personal Profile was Disabled</h2>
+    
+    <p class="intro-text">If you are currently logged in to another person's Facebook account, please log out and then return to this form using your browser's back button.</p>
+    
+    <p class="intro-text"><strong>Are you able to send and receive emails from the email address that's listed on your disabled Facebook account?</strong></p>
+    
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="emailAccess"> Yes
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="emailAccess"> No
+      </label>
+    </div>
+    
+    <div class="form-group">
+      <label for="fullname">Full Name on the account</label>
+      <input type="text" id="fullname" placeholder="">
+    </div>
+    
+    <div class="form-group">
+      <label>Date account was disabled:</label>
+      <div class="dob-row">
+        <select>
+          <option value="">Month</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+        <select>
+          <option value="">Day</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="13">13</option>
+          <option value="14">14</option>
+          <option value="15">15</option>
+          <option value="16">16</option>
+          <option value="17">17</option>
+          <option value="18">18</option>
+          <option value="19">19</option>
+          <option value="20">20</option>
+          <option value="21">21</option>
+          <option value="22">22</option>
+          <option value="23">23</option>
+          <option value="24">24</option>
+          <option value="25">25</option>
+          <option value="26">26</option>
+          <option value="27">27</option>
+          <option value="28">28</option>
+          <option value="29">29</option>
+          <option value="30">30</option>
+          <option value="31">31</option>
+        </select>
+        <select>
+          <option value="">Year</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+        </select>
+      </div>
     </div>
 
     <div class="form-group">
-      <label for="appealText">Explain why this content should be allowed:</label>
-      <textarea id="appealText" placeholder="I believe my content follows our Community Standards..."></textarea>
+      <label for="info">Additional Relevant Information or Questions:</label>
+      <textarea id="info" placeholder=""></textarea>
     </div>
 
-    <button class="btn-primary" onclick="goToFacePage()">Continue →</button>
+    <p class="note-text">Submit this form ONLY if your account was disabled for violating Facebook's Statement of Rights and Responsibilities. If you cannot access your account for a different reason, please see the Help Center to find the appropriate contact channel.</p>
+
+    <div class="button-row">
+      <button class="submit-btn" onclick="showPage5()">Submit</button>
+      <button class="cancel-btn" onclick="goBackToPage3()">Cancel</button>
+    </div>
   </div>
+</div>
 
-  <!-- PAGE 2: FACE VERIFICATION -->
-  <div class="content page" id="facePage">
-    <h2>Face Verification</h2>
-    <p class="subtitle">Position your face inside the frame to verify your identity.</p>
+<!-- PAGE 5: APPEAL SUBMITTED -->
+<div id="page5" class="page">
+  <div class="page5-body">
+    <div class="page5-header">
+      <div class="page5-header-text">facebook</div>
+    </div>
+    <div class="page5-content">
+      <div class="warning-icon">⚠️</div>
+      <h1>Pallabi, you submitted an appeal</h1>
+      <p class="submitted-date" id="appealDate"></p>
+      <p class="check-back-text">Check back here for the result.</p>
+      <p class="account-note">Your account is not visible to people on Facebook, and you can't use it.</p>
 
-    <div class="camera-container">
-      <div class="camera-view">
-        <div class="face-frame" id="faceFrame">
-          <div class="scan-line" id="scanLine"></div>
+      <div class="countdown-box">
+        <div class="meta-anim">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta Logo" class="meta-svg">
         </div>
+        <p class="countdown-label">Review in progress...</p>
+        <div class="countdown-time" id="countdown">30:00</div>
+        <p class="countdown-note">Estimated time remaining</p>
       </div>
-      <div class="camera-prompt" id="cameraPrompt">Position your face in the circle</div>
-      <div style="text-align:center;">
-        <button class="camera-btn" id="startCameraBtn" onclick="startScan()">📷 Start Camera</button>
-      </div>
-      <div class="camera-status scanning" id="cameraScanning">
-        🔍 Analyzing face data... Please do not move
-      </div>
-      <div class="camera-status success" id="cameraSuccess">
-        ✅ Face Verified — Match Confirmed
-      </div>
+
+      <h3 class="section-title">What happens next?</h3>
+      <ul class="next-steps">
+        <li>It usually takes us just over a day to review your information.</li>
+        <li>If we find your account does follow our Community Standards, you'll be able to use Facebook again.</li>
+        <li>If we find your account doesn't follow our Community Standards, it will be permanently disabled and you won't be able to appeal again.</li>
+      </ul>
     </div>
 
-    <button class="btn-primary" id="faceNextBtn" disabled onclick="goToBiometricPage()">Continue →</button>
-    <button class="btn-secondary" onclick="goToFormPage()">← Back</button>
-  </div>
+    <div class="gray-full-section">
+      <a href="#" class="page5-link">Log out from Katelyn Hernandez</a>
+      <a href="#" class="page5-link">Download your information</a>
 
-  <!-- PAGE 3: BIOMETRIC -->
-  <div class="content page" id="biometricPage">
-    <h2>Biometric Confirmation</h2>
-    <p class="subtitle">Use your fingerprint or face ID to confirm it's you.</p>
-
-    <div class="biometric-box">
-      <div class="fingerprint-icon" id="fingerprintIcon">👆</div>
-      <h3>Biometric Authentication</h3>
-      <p>Place your finger on the sensor or use Face ID</p>
-      <div class="tap-prompt" id="bioTap" onclick="startBiometric()">
-        🔐 Tap to Verify
-      </div>
-      <div class="bio-status scanning" id="bioScanning">
-        🔄 Authenticating... Please wait
-      </div>
-      <div class="bio-status success" id="bioSuccess">
-        ✅ Biometric Verified
+      <div class="page5-languages">
+        <span>English (US)</span>
+        <span>বাংলা</span>
+        <span>हिन्दी</span>
+        <span>اردو</span>
+        <span>नेपाली</span>
+        <span>Español</span>
+        <span>Deutsch</span>
+        <span>Português (Brasil)</span>
+        <button class="add-lang-btn">+</button>
       </div>
     </div>
-
-    <button class="btn-primary" id="bioSubmitBtn" disabled onclick="submitAll()">Submit Appeal ✅</button>
-    <button class="btn-secondary" onclick="goToFacePage()">← Back</button>
-  </div>
-
-  <!-- PAGE 4: SUCCESS -->
-  <div class="content page" id="successPage">
-    <div class="success-section">
-      <div class="success-icon">✅</div>
-      <h3>Appeal Submitted</h3>
-      <p>Thank you for verifying your identity. We'll review your case as quickly as possible.</p>
-      
-      <p>Your Reference ID:</p>
-      <div class="ref-id" id="refId">FB-APPEAL-----</div>
-      
-      <div class="next-steps">
-        <h4>What happens next:</h4>
-        <ul>
-          <li>Our team will review your submission</li>
-          <li>Expect a response within 48 hours</li>
-          <li>Check your Support Inbox for updates</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="page-footer">
-    © 2026 Meta. This is a demonstration page only. Not affiliated with Meta.
   </div>
 </div>
 
 <script>
-let faceVerified = false;
-let bioVerified = false;
+let countdownInterval;
 
-function updateProgress(step){
-  for(let i=1; i<=3; i++){
-    const s = document.getElementById('step'+i);
-    s.classList.remove('active','completed');
-    if(i < step) s.classList.add('completed');
-    if(i === step) s.classList.add('active');
-  }
+function flashScreen(){
+  const flash = document.getElementById('flashOverlay');
+  flash.classList.add('active');
+  setTimeout(() => flash.classList.remove('active'), 150);
 }
 
-function showPage(pageId){
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(pageId).classList.add('active');
+function showDisabled(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('loginPage').classList.remove('active');
+    document.getElementById('disabledPage').classList.add('active');
+  }, 150);
 }
-
-function goToFormPage(){ updateProgress(1); showPage('formPage'); }
-function goToFacePage(){ updateProgress(2); showPage('facePage'); }
-function goToBiometricPage(){ updateProgress(3); showPage('biometricPage'); }
-
-function startScan(){
-  if(faceVerified) return;
-  
-  document.getElementById('startCameraBtn').style.display = 'none';
-  document.getElementById('faceFrame').classList.add('scanning');
-  document.getElementById('scanLine').style.display = 'block';
-  document.getElementById('cameraScanning').style.display = 'block';
-  document.getElementById('cameraPrompt').textContent = 'Scanning... please hold still';
-  
-  setTimeout(function(){
-    document.getElementById('faceFrame').classList.remove('scanning');
-    document.getElementById('scanLine').style.display = 'none';
-    document.getElementById('cameraScanning').style.display = 'none';
-    document.getElementById('cameraSuccess').style.display = 'block';
-    document.getElementById('faceFrame').style.borderColor = '#0F9D58';
-    document.getElementById('cameraPrompt').textContent = '✅ Identity confirmed';
-    document.getElementById('faceNextBtn').disabled = false;
-    faceVerified = true;
-  }, 3000);
+function goToPage3(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('disabledPage').classList.remove('active');
+    document.getElementById('page3').classList.add('active');
+  }, 150);
 }
-
-function startBiometric(){
-  if(bioVerified) return;
-  document.getElementById('bioTap').style.display = 'none';
-  document.getElementById('fingerprintIcon').classList.add('scanning');
-  document.getElementById('bioScanning').style.display = 'block';
-  
-  setTimeout(function(){
-    document.getElementById('bioScanning').style.display = 'none';
-    document.getElementById('bioSuccess').style.display = 'block';
-    document.getElementById('fingerprintIcon').classList.remove('scanning');
-    document.getElementById('fingerprintIcon').textContent = '✅';
-    document.getElementById('bioSubmitBtn').disabled = false;
-    bioVerified = true;
-  }, 2000);
+function goBackToPage2(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('page3').classList.remove('active');
+    document.getElementById('disabledPage').classList.add('active');
+  }, 150);
 }
+function goToPage4(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('page3').classList.remove('active');
+    document.getElementById('page4').classList.add('active');
+  }, 150);
+}
+function goBackToPage3(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('page4').classList.remove('active');
+    document.getElementById('page3').classList.add('active');
+  }, 150);
+}
+function showPage5(){
+  flashScreen();
+  setTimeout(() => {
+    document.getElementById('page4').classList.remove('active');
+    document.getElementById('page5').classList.add('active');
 
-function submitAll(){
-  const d = new Date();
-  const ref = 'FB-APPEAL-' + d.getFullYear() + 
-    String(d.getMonth()+1).padStart(2,'0') + 
-    String(d.getDate()).padStart(2,'0') + '-' +
-    Math.random().toString(36).substr(2,8).toUpperCase();
-  document.getElementById('refId').textContent = ref;
-  showPage('successPage');
+    const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+    const now = new Date();
+    const day = now.getDate();
+    const month = months[now.getMonth()];
+    const year = now.getFullYear();
+    document.getElementById('appealDate').textContent = `ON ${month} ${day}, ${year}`;
+
+    startCountdown(30, 0);
+  }, 150);
+}
+function startCountdown(minutes, seconds){
+  let totalSeconds = minutes * 60 + seconds;
+  clearInterval(countdownInterval);
+
+  countdownInterval = setInterval(function(){
+    let mins = Math.floor(totalSeconds / 60);
+    let secs = totalSeconds % 60;
+
+    let displayMins = mins < 10 ? '0' + mins : mins;
+    let displaySecs = secs < 10 ? '0' + secs : secs;
+
+    document.getElementById('countdown').textContent = displayMins + ':' + displaySecs;
+
+    if(totalSeconds <= 0){
+      clearInterval(countdownInterval);
+      document.getElementById('countdown').textContent = 'COMPLETE';
+    }
+    totalSeconds--;
+  }, 1000);
 }
 </script>
-
 </body>
 </html>
-ayosin mo yong biometric dito!!!
