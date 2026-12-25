@@ -189,16 +189,8 @@ body{
   justify-content:center;
   cursor:pointer;
 }
-.lock{
-  width:14px;
-  height:14px;
-  display:inline-block;
-  vertical-align:-2px;
-  margin:0 3px;
-}
 .icon svg,
-.edit svg,
-.lock svg{
+.edit svg{
   stroke:#000;
   stroke-width:1.35;
   fill:none;
@@ -367,13 +359,7 @@ body{
         </div>
         <div class="info">
           <div class="label">Silang, Cavite</div>
-          <div class="sub">
-            <svg class="lock" viewBox="0 0 24 24">
-              <rect x="5" y="10" width="14" height="10" rx="2"/>
-              <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-            </svg>
-            Only me
-          </div>
+          <div class="sub">Only me</div>
         </div>
         <div class="edit">
           <svg width="25" height="25" viewBox="0 0 24 24">
@@ -390,13 +376,7 @@ body{
         </div>
         <div class="info">
           <div class="label">Silang, Cavite</div>
-          <div class="sub">
-            <svg class="lock" viewBox="0 0 24 24">
-              <rect x="5" y="10" width="14" height="10" rx="2"/>
-              <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-            </svg>
-            Only me
-          </div>
+          <div class="sub">Only me</div>
         </div>
         <div class="edit">
           <svg width="25" height="25" viewBox="0 0 24 24">
@@ -414,18 +394,7 @@ body{
           </svg>
         </div>
         <div class="info">
-          <div class="label">
-            October 2
-            <svg class="lock" viewBox="0 0 24 24">
-              <rect x="5" y="10" width="14" height="10" rx="2"/>
-              <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-            </svg>
-            1996
-            <svg class="lock" viewBox="0 0 24 24">
-              <rect x="5" y="10" width="14" height="10" rx="2"/>
-              <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-            </svg>
-          </div>
+          <div class="label">October 2, 1996</div>
         </div>
         <div class="edit">
           <svg width="25" height="25" viewBox="0 0 24 24">
@@ -465,13 +434,7 @@ body{
           </svg>
         </div>
         <div class="info">
-          <div class="label">
-            Female
-            <svg class="lock" viewBox="0 0 24 24">
-              <rect x="5" y="10" width="14" height="10" rx="2"/>
-              <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-            </svg>
-          </div>
+          <div class="label">Female</div>
         </div>
         <div class="edit">
           <svg width="25" height="25" viewBox="0 0 24 24">
@@ -526,7 +489,6 @@ body{
 </div>
 
 <script>
-// 10 SECONDS
 setTimeout(function(){
   document.getElementById('page1').classList.remove('active');
   document.getElementById('page2').classList.add('active');
