@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Profile</title>
+<title>Facebook</title>
 <style>
 *{
   margin:0;
@@ -19,10 +19,10 @@ body{
 .phone{
   max-width:480px;
   margin:0 auto;
-  background:#fff;
   min-height:100vh;
   position:relative;
   overflow:hidden;
+  background:#fff;
 }
 .page{
   display:none;
@@ -31,6 +31,7 @@ body{
   display:block;
 }
 
+/* ========== EDIT PROFILE ========== */
 .topbar{
   display:flex;
   align-items:center;
@@ -52,7 +53,6 @@ body{
   font-size:22px;
   font-weight:700;
 }
-
 .cover{
   position:relative;
   width:100%;
@@ -79,14 +79,15 @@ body{
   justify-content:center;
   box-shadow:0 1px 6px rgba(0,0,0,.3);
   cursor:pointer;
-  z-index:5;
 }
-
 .profile-wrap{
   position:relative;
   margin-top:-92px;
   padding:0 20px;
   z-index:2;
+  display:flex;
+  align-items:flex-end;
+  gap:16px;
 }
 .profile{
   position:relative;
@@ -97,6 +98,7 @@ body{
   border:4px solid #fff;
   background:#e5e5e5;
   box-shadow:0 1px 3px rgba(0,0,0,.12);
+  flex:0 0 auto;
 }
 .profile-img-box{
   width:100%;
@@ -123,9 +125,20 @@ body{
   justify-content:center;
   box-shadow:0 1px 6px rgba(0,0,0,.3);
   cursor:pointer;
-  z-index:5;
 }
-
+.name-side{
+  padding-bottom:12px;
+}
+.name-side .fullname{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.1;
+}
+.name-side .username{
+  font-size:16px;
+  color:#65676b;
+  margin-top:3px;
+}
 .content{
   padding:20px 20px 45px;
 }
@@ -200,81 +213,68 @@ body{
   stroke-linejoin:round;
 }
 
-.result-page{
-  background:#fff;
-  min-height:100vh;
-  padding:18px 22px 40px;
+/* ========== YOU'RE BACK ========== */
+.back-page{
+  padding:16px 20px 30px;
 }
-.result-top{
+.top-row{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  position:relative;
+  margin-bottom:40px;
 }
-.result-back{
-  position:absolute;
-  left:0;
-  font-size:36px;
-  font-weight:300;
-  cursor:pointer;
-  line-height:1;
-  color:#000;
-}
-.fb-logo{
+.fb-word{
+  font-size:30px;
+  font-weight:700;
   color:#1877f2;
-  font-size:34px;
-  font-weight:800;
-  letter-spacing:-1px;
-  margin:0 auto;
 }
 .help{
-  font-size:18px;
+  font-size:20px;
   color:#050505;
 }
-.result-center{
-  text-align:center;
-  margin-top:70px;
-}
 .shield{
-  width:64px;
-  height:64px;
-  margin:0 auto 22px;
-  display:block;
+  display:flex;
+  justify-content:center;
+  margin-bottom:18px;
 }
-.result-title{
+.shield svg{
+  width:58px;
+  height:58px;
+}
+.title{
+  text-align:center;
   font-size:28px;
-  font-weight:800;
+  font-weight:700;
   margin-bottom:10px;
 }
-.result-subtitle{
-  font-size:23px;
-  font-weight:500;
-  line-height:1.3;
+.subtitle{
+  text-align:center;
+  font-size:21px;
   margin-bottom:34px;
 }
-.result-heading{
-  text-align:left;
-  font-size:22px;
-  font-weight:800;
+.what-title{
+  font-size:23px;
+  font-weight:700;
   margin-bottom:12px;
 }
-.result-text{
-  text-align:left;
+.text{
   font-size:18px;
   line-height:1.45;
-  color:#65676b;
-  margin-bottom:18px;
+  color:#1c1e21;
+  margin-bottom:22px;
+}
+.link{
+  color:#1877f2;
 }
 .back-btn{
   width:100%;
   border:none;
   background:#1877f2;
   color:#fff;
-  font-size:19px;
-  font-weight:700;
+  font-size:20px;
+  font-weight:600;
   padding:15px;
-  border-radius:8px;
-  margin-top:35px;
+  border-radius:10px;
   cursor:pointer;
 }
 </style>
@@ -283,47 +283,45 @@ body{
 
 <div class="phone">
 
-  <!-- PAGE 1 -->
-  <div id="page1" class="page active">
+  <!-- PAGE 1: EDIT PROFILE -->
+  <div class="page active" id="page1">
     <div class="topbar">
       <div class="back">‹</div>
       <h1>Edit profile</h1>
     </div>
 
-    <!-- COVER PHOTO: PALITAN ANG LINK DITO -->
     <div class="cover">
-      <img id="coverPhoto" src="https://i.imgur.com/bO3sZTk.jpeg" alt="Cover">
-      <div class="cover-camera" id="coverCamera">
+      <img id="coverPhoto" src="https://i.imgur.com/kGLI2Vu.jpeg" alt="Cover">
+      <div class="cover-camera" onclick="document.getElementById('coverInput').click()">
         <svg class="camera-icon" width="26" height="26" viewBox="0 0 24 24">
           <path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/>
           <circle cx="12" cy="13" r="3.4"/>
         </svg>
       </div>
+      <input type="file" id="coverInput" accept="image/*" hidden onchange="changeCover(event)">
     </div>
-    <input type="file" id="coverInput" accept="image/*" hidden>
 
-    <!-- PROFILE PHOTO: PALITAN ANG LINK DITO -->
     <div class="profile-wrap">
       <div class="profile">
         <div class="profile-img-box">
-          <img id="profilePhoto" src="https://i.imgur.com/eWX7ARV.png" alt="Profile">
+          <img id="profilePhoto" src="https://i.imgur.com/ivEkcPF.jpeg" alt="Profile">
         </div>
-        <div class="profile-camera" id="profileCamera">
+        <div class="profile-camera" onclick="document.getElementById('profileInput').click()">
           <svg class="camera-icon" width="24" height="24" viewBox="0 0 24 24">
             <path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/>
             <circle cx="12" cy="13" r="3.4"/>
           </svg>
         </div>
+        <input type="file" id="profileInput" accept="image/*" hidden onchange="changeProfile(event)">
+      </div>
+
+      <div class="name-side">
+        <div class="fullname">Gil Gert</div>
+        <div class="username"></div>
       </div>
     </div>
-    <input type="file" id="profileInput" accept="image/*" hidden>
 
     <div class="content">
-      <div class="section-title">
-        Intro
-        <span>⌃</span>
-      </div>
-
       <div class="row">
         <div class="icon">
           <svg width="34" height="34" viewBox="0 0 24 24">
@@ -335,7 +333,7 @@ body{
         </div>
         <div class="info">
           <div class="label">Bio</div>
-          <div class="sub"></div>
+          <div class="sub">RS ❤️</div>
         </div>
         <div class="edit">
           <svg width="25" height="25" viewBox="0 0 24 24">
@@ -368,9 +366,9 @@ body{
           </svg>
         </div>
         <div class="info">
-          <div class="label">Quezon City, Philippines</div>
+          <div class="label">Silang, Cavite</div>
           <div class="sub">
-            <svg class="lock" viewBox="0 0 24 24">
+            <svg class="" viewBox="0 0 24 24">
               <rect x="5" y="10" width="14" height="10" rx="2"/>
               <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
             </svg>
@@ -391,9 +389,9 @@ body{
           </svg>
         </div>
         <div class="info">
-          <div class="label">Quezon City, Philippines</div>
+          <div class="label">Silang, Cavite</div>
           <div class="sub">
-            <svg class="lock" viewBox="0 0 24 24">
+            <svg class="" viewBox="0 0 24 24">
               <rect x="5" y="10" width="14" height="10" rx="2"/>
               <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
             </svg>
@@ -417,13 +415,13 @@ body{
         </div>
         <div class="info">
           <div class="label">
-            Mar 12, 2002
-            <svg class="lock" viewBox="0 0 24 24">
+            October 2
+            <svg class="" viewBox="0 0 24 24">
               <rect x="5" y="10" width="14" height="10" rx="2"/>
               <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
             </svg>
             1996
-            <svg class="lock" viewBox="0 0 24 24">
+            <svg class="" viewBox="0 0 24 24">
               <rect x="5" y="10" width="14" height="10" rx="2"/>
               <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
             </svg>
@@ -469,7 +467,7 @@ body{
         <div class="info">
           <div class="label">
             Female
-            <svg class="lock" viewBox="0 0 24 24">
+            <svg class="" viewBox="0 0 24 24">
               <rect x="5" y="10" width="14" height="10" rx="2"/>
               <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
             </svg>
@@ -495,55 +493,46 @@ body{
     </div>
   </div>
 
-  <!-- PAGE 2 -->
-  <div id="page2" class="page result-page">
-    <div class="result-top">
-      <div class="result-back" id="resultBack">‹</div>
-      <div class="fb-logo">facebook</div>
+  <!-- PAGE 2: YOU'RE BACK -->
+  <div class="page back-page" id="page2">
+    <div class="top-row">
+      <div class="fb-word">facebook</div>
       <div class="help">Help</div>
     </div>
 
-    <div class="result-center">
-      <svg class="shield" viewBox="0 0 24 24">
-        <path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#4e9b3f"/>
-        <path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="shield">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z" fill="#389e0d"/>
+        <path d="M8.5 12 L11 14.5 L15.5 9.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-
-      <div class="result-title">You're back on Facebook</div>
-      <div class="result-subtitle">Your account is no longer suspended.</div>
     </div>
 
-    <div class="result-heading">What this means</div>
-    <div class="result-text">
-      We reviewed your account and found that it does follow our Community Standards on account integrity.
+    <div class="title">You're back on Facebook</div>
+    <div class="subtitle">Your account is no longer suspended.</div>
+
+    <div class="what-title">What this means</div>
+
+    <div class="text">
+      We reviewed your account and found that it does follow our <span class="link">Community Standards on account integrity</span>.
     </div>
-    <div class="result-text">
+
+    <div class="text">
       We're sorry you couldn't use Facebook while your account was suspended. Sometimes we need to take precautions to help keep everyone on Facebook safe.
     </div>
 
-    <button class="back-btn" id="backToFb">Back to Facebook</button>
+    <button class="back-btn" onclick="backToFacebook()">Back to Facebook</button>
   </div>
 
 </div>
 
 <script>
-document.getElementById('coverCamera').addEventListener('click', function(){
-  document.getElementById('coverInput').click();
-});
-document.getElementById('coverInput').addEventListener('change', function(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev){
-    document.getElementById('coverPhoto').src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-});
+// 10 SECONDS
+setTimeout(function(){
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+}, 10000);
 
-document.getElementById('profileCamera').addEventListener('click', function(){
-  document.getElementById('profileInput').click();
-});
-document.getElementById('profileInput').addEventListener('change', function(e){
+function changeProfile(e){
   const file = e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
@@ -551,22 +540,21 @@ document.getElementById('profileInput').addEventListener('change', function(e){
     document.getElementById('profilePhoto').src = ev.target.result;
   };
   reader.readAsDataURL(file);
-});
+}
 
-setTimeout(function(){
-  document.getElementById('page1').classList.remove('active');
-  document.getElementById('page2').classList.add('active');
-}, 5000);
+function changeCover(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    document.getElementById('coverPhoto').src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 
-document.getElementById('backToFb').addEventListener('click', function(){
-  document.getElementById('page2').classList.remove('active');
-  document.getElementById('page1').classList.add('active');
-});
-
-document.getElementById('resultBack').addEventListener('click', function(){
-  document.getElementById('page2').classList.remove('active');
-  document.getElementById('page1').classList.add('active');
-});
+function backToFacebook(){
+  // dito pwede ilagay yung link
+}
 </script>
 
 </body>
